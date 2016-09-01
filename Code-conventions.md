@@ -39,7 +39,7 @@ Prefix resident implementation with `Res` and suffix it with `Impl` like `ResMai
 Prefix Fragments with `Fra` like `FraMain`, `FraLogin`.
 
 ## Naming in `res` directory
-### Naming in `layout` directory
+### Naming in `res/layout` directory
 Activity layouts: layout file for `ActUserManage` should be `act__user_manage.xml`, i.e. use 2 underscores to separate `act` from the rest of the name and one underscore to separate the words.
 
 Fragment layouts: layout file for `FraUserManage` should be `fra__user_manage.xml`
@@ -48,5 +48,10 @@ List view rows: prefix with `lvr__` (two underscores)
 
 The idea of the two underscores is to provide more readability. It separates clearly the type of the layout, e.g. Activity from the name of the layout.
 
+### Naming in `res/menu` directory
+Menu XML files must have the same name as the activity layout file like `act__user_manage.xml` for `ActUserManage`.
+
+### build_conf.xml
+Application that use Forge framework usually contain a `build_conf.xml` in the `res/values/` directory which contains values specific for the given type of build. For example there will be one default `build_conf.xml` which will be used by debug build and one in `app/src/release/res/values/` directory for the release build.
 
 
