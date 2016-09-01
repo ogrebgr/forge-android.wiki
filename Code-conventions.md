@@ -46,7 +46,7 @@ Fragment layouts: layout file for `FraUserManage` should be `fra__user_manage.xm
 
 List view rows: prefix with `lvr__` (two underscores)
 
-The idea of the two underscores is to provide more readability. It separates clearly the type of the layout, e.g. Activity from the name of the layout.
+The idea of the two underscores is to provide more readability. It separates clearly the type of the layout, e.g. Activity from the name of the layout. You will appreciate that when you have 50+ files in the `layouts/` directory.
 
 ### Naming in `res/menu` directory
 Menu XML files must have the same name as the activity layout file like `act__user_manage.xml` for `ActUserManage`.
