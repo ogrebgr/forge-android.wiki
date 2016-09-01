@@ -54,4 +54,17 @@ Menu XML files must have the same name as the activity layout file like `act__us
 ### build_conf.xml
 Application that use Forge framework usually contain a `build_conf.xml` in the `res/values/` directory which contains values specific for the given type of build. For example there will be one default `build_conf.xml` which will be used by debug build and one in `app/src/release/res/values/` directory for the release build.
 
+## Naming in layout files
+### IDs
+View's IDs should use names like:
+* Buttons - prefix with `btn_`. Example: `+id/btn_login`
+* EditText - prefix with `et_`. Example: `+id/et_username`
+* TextView - prefix with `tv_`. Example: `+id/tv_info`
+* ListView - prefix with `lv_`. Example: `+id/lv_users`
+* container - prefix with `v_`. Example: `+id/v_login_box`
+
+### Strings
+One of the biggest messes becomes when one and the same string is referenced by several layouts and during the life of the app layouts and the context change and at some point someone decides to change the string value considering just one context and thus making the string look out of place in the other contexts. To avoid that we classify the strings in two categories:
+1. Global strings which have prefix `global_` and are usually used for global button labels like `global_ok`, `global_close`, `global_cancel`, etc.
+2. Layout specific strings that are used and referred by only one layout file. Such string should have names that are composed by the name of the layout and the id of the view separated by two underscores. For example: "act__admin_user_create__et_password", "act__user_manage__tv_disabled". Please avoid the temptation to refer one and the same string from two or more layouts. Over time layouts will change, context will change and at some point if you decide to change the string value you may (will) forget to check if it still makes sense in all contexts.
 
