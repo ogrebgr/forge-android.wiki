@@ -10,5 +10,8 @@ Forge framework is a collection of libraries and 'skeleton' projects that allow 
 ## Tutorial
 For tutorial how to create an app using `forge-android` please go to [forge-android-skeleton-basic](https://github.com/ogrebgr/forge-android-skeleton-basic).
 
-## Javadoc
+## API
 TODO
+
+## Code conventions
+Code used in forge-android follows these [Code conventions](Code conventions).
