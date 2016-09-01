@@ -1,0 +1,1 @@
+By default Android studio comes with right margin at the 100 character. With the modern 16:9 monitors this leaves a lot of unused screen space. It is true that longer lines are harder to read but only if they are several in sequence otherwise is not a problem so we decided to used 120 as right margin.
