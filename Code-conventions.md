@@ -65,6 +65,8 @@ View's IDs should use names like:
 
 ### Strings
 One of the biggest messes becomes when one and the same string is referenced by several layouts and during the life of the app layouts and the context change and at some point someone decides to change the string value considering just one context and thus making the string look out of place in the other contexts. To avoid that we classify the strings in two categories:
+
 1. Global strings which have prefix `global_` and are usually used for global button labels like `global_ok`, `global_close`, `global_cancel`, etc.
+
 2. Layout specific strings that are used and referred by only one layout file. Such string should have names that are composed by the name of the layout and the id of the view separated by two underscores. For example: "act__admin_user_create__et_password", "act__user_manage__tv_disabled". Please avoid the temptation to refer one and the same string from two or more layouts. Over time layouts will change, context will change and at some point if you decide to change the string value you may (will) forget to check if it still makes sense in all contexts.
 
