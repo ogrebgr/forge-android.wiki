@@ -2,10 +2,11 @@
 
 ## What is Forge-android?
 
-Forge-android provides auxiliary infrastructure which helps you create easily professional applications. It is part of the **Forge framework**.
+Forge-android is a framework for creating Android applications and it is part of the bigger [Forge framework](https://github.com/ogrebgr/forge).
 
-## What is Forge framework?
-Forge framework is a collection of libraries and 'skeleton' projects that allow the developers to easily create client-server solutions. On the client side there are [forge-base](https://github.com/ogrebgr/forge), [forge-android](https://github.com/ogrebgr/forge-android) and [forge-android-skeleton-basic](https://github.com/ogrebgr/forge-android-skeleton-basic) and on the server side there are [forge-server](https://github.com/ogrebgr/forge-server) and [forge-server-skeleton](https://github.com/ogrebgr/forge-serverskeleton).
+Central concept is the [Forge-unit](Forge-unit) which provides separation between business logic and the presentation on one hand and also gives you easy and convenient way to handle rotation on the other.
+
+
 
 ## Tutorial
 For tutorial how to create an app using `forge-android` please go to [forge-android-skeleton-basic](https://github.com/ogrebgr/forge-android-skeleton-basic).
