@@ -8,7 +8,7 @@ The main building block of an Android applications is the 'Activity'. The main b
 
 To create an *unit* you need to create two components:
 * Activity component - that is an Activity that implements 'UnitActivity'. It will be responsible for the presentation
-* Resident component - class that implements 'ResidentComponent'. Forge framework ensures that a resident component is created by it's activity, it is **paired to it** and **stays resident** even during configuration changes and it is **re-paired** to the recreated activity. Resident components contain the business logic. Below we will see more details how exactly that works and how to use it.
+* Resident component - class that implements 'ResidentComponent'. Forge framework ensures that a resident component is created by it's activity, it is **paired to it** and **stays resident** even during configuration changes like rotation and it is **re-paired** to the recreated activity. Resident components contain the business logic. Below we will see more details how exactly that works and how to use it.
 
 To create a Forge-android application you need to create Application class that extends 'UnitApplication'. Using an 'UnitManager'
 
