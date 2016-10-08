@@ -4,7 +4,7 @@
 
 Forge-android is a framework for creating Android applications and it is part of the bigger [Forge framework](https://github.com/ogrebgr/forge).
 
-Central concept is the [Forge-unit](Forge-unit) which provides separation between business logic and the presentation on one hand and also gives you easy and convenient way to handle rotation on the other.
+Central concept is the [Forge-unit](Forge-unit) which provides separation between business logic and the presentation on one hand and also gives you easy and convenient way to handle configuration changes like rotation on the other.
 
 
 
