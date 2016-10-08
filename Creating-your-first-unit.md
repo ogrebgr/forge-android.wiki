@@ -1,6 +1,6 @@
 # Creating your first unit
 
-A minimalistic example of how a Forge application  [forge-admin-examples-basic](https://github.com/ogrebgr/forge-android-examples-basic). Please download it and use it as a skeleton for your next experiments.
+There is a minimalistic example of a Forge application  [forge-admin-examples-basic](https://github.com/ogrebgr/forge-android-examples-basic). Please download it and use it as a skeleton for your next experiments.
 
 
 We will create a unit called `simple`. First we have to create a directory for it under `units`, i.e. `units/simple`.
