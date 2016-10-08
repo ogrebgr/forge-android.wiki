@@ -9,3 +9,5 @@ The main building block of a regular Android application is the 'Activity'. The 
 A unit is consited of two components:
 * Activity component - that is an Activity that implements 'UnitActivity'. It will be responsible for the presentation
 * Resident component - class that implements 'ResidentComponent'. Forge framework ensures that a resident component is created by it's activity, it is **paired to it** and **stays resident** even during configuration changes like rotation and it is **re-paired** to the recreated activity. Resident components contain the business logic. 
+
+For a tutorial about how to create a unit please visit [Creating your first unit](Creating-your-first-unit)
