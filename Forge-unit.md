@@ -46,7 +46,7 @@ Developers can use these callbacks to start/pause/stop long running tasks that a
 
 Usually you will use just `onActivityFinishing()` to clean up/close any resources that the resident component had created.
 
-`onActivityResumed()` and `onActivityPaused()` are used in rare cases when you have to abandon an operation then activity is paused and restart it after the activity is eventually resumed. 
+`onActivityResumed()` and `onActivityPaused()` are used in rare cases when you have to abandon an operation when activity is paused and restart it after the activity is eventually resumed. 
 
 
 
