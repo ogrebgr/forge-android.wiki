@@ -16,7 +16,7 @@ Usual directory structure for Android project that uses `forge-android` is the f
     * `dialogs` - global dialogs (dialog fragment)
     * `misc` - everithing that does not belong to other directory
     * `units` - All [Forge app units](Forge app unit), i.e. your activities and companion classes
-    * `your_dir` - feel free to create new dirs to group related classes in case they don't belong to the other dirs described above.
+    * `your_dir` - feel free to create new dirs to group related classes in case they don't belong to any of the other dirs described above.
 
 ### Naming and structure of items in `units` directory
 
