@@ -50,7 +50,14 @@ Usually you will use just `onActivityFinishing()` to clean up/close any resource
 
 ## Testability
 
+### Testability of the resident components
+
 Resident components should be able to be tested via normal JUnit4 unit tests, i.e. not via androidTest. For that they should not use any android classes (android.* package). If you have android.* imports in your resident component usually that means that there is some problem with your design.
+
+
+### Testability of the unit activities
+
+In order to be able to test the activities more easily it is good practice to split the resident components in two: one interface describing the methods and one class that implements the interface. That way it is easier to mock the resident component using [Mockito](http://site.mockito.org/) or other similar methods.
 
 Unit activities should be tested using `androidTest`s. Please note that currently (2016-10) there is a still huge problem with the android unit tests - if you have multiple test (i.e. more than one) if you run them in a batch they will all share one and the same instance of the Application class which will cause exceptions. Another problem is that lifecycle of the activities is ovelaping, i.e. activity from one test is still in `onResume()` while activity from another test is in `onCreate()`. That combined with the single `Application` instance leads to a lot of problems which renders the whole `androidTest` infrastructure unusable when test are run in a batch. In order `androidTest`s to work you will have to run them manually one by one.
 
