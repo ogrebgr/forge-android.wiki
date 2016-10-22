@@ -1,0 +1,1 @@
+# Creating side effect resident component
