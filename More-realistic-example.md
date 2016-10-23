@@ -20,7 +20,7 @@ git clone git@github.com:ogrebgr/forge-android-examples-basic.git
 
 and import it in Android Studio.
 
-If you are too lazy to type the code go to the project dir and you can obtain the end result with:
+If you don't want to type the code go to the project dir and you can obtain the end result with:
 
 ```
 git checkout more_realistic
