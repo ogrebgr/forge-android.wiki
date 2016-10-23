@@ -295,10 +295,12 @@ Having the reference to the activity we may modify our `onError()` and `onData()
 
 Please note the `synchronized` keyword used in the above 4 methods. It is needed because we are accessing `mActivity` from different threads and we need it in order to have atomicity and visibility.
 
-## Everything else
+## What is left?
 
 There are two pieces missing - dialog fragment classes.
 You can find them here: [DfCommProblem](https://github.com/ogrebgr/forge-android-examples-basic/blob/more_realistic/app/src/main/java/com/bolyartech/forgeexamples/basic/units/realistic/DfCommProblem.java), [DfCommWait](https://github.com/ogrebgr/forge-android-examples-basic/blob/more_realistic/app/src/main/java/com/bolyartech/forgeexamples/basic/units/realistic/DfCommWait.java)
+
+You will have to edit the `AndroidManifest.xml` and set `ActRealistic` to be the launcher activity.
 
 For the full source of the project please go to [Prerequisites](#prerequisites)
 
