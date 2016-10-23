@@ -6,6 +6,8 @@ The URL of the server endpoint will be http://forge-samples.bolyartech.com/reali
 
 We will have a button 'Retrieve data' that will initiate the transfer, while the transfer is in progress we will show indeterminate progress dialog to indicate that we are busy. When there is a result from the request we will either show the data or show an error dialog if there was an error.
 
+In this example for the sake of simplicity we will not support rotation or other configuration changes.
+
 ## Prerequisites
 
 For base project we will use [Simplest forge app](https://github.com/ogrebgr/forge-android-examples-basic) and we will build upon it.
