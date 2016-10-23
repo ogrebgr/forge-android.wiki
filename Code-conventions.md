@@ -12,7 +12,7 @@ Usual directory structure for Android project that uses `forge-android` is the f
 * `main/java/package`
     * `app` - or application name. Contains the Application class and other global (app context) classes as abstract base activities
     * `dagger` - dagger modules and component definitions
-    * `data` - classes related to data storage/communication. Usually POJOs and DB classes.
+    * `data` - classes related to data storage/communication. Usually POJOs, DB and 'value' classes.
     * `dialogs` - global dialogs (dialog fragment)
     * `misc` - everithing that does not belong to other directory
     * `units` - All [Forge app units](Forge app unit), i.e. your activities and companion classes
