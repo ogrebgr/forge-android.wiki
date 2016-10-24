@@ -318,5 +318,5 @@ Although called 'More realistic' please note that some of the approaches in this
 * the global and common dialogs like `DfCommProblem` and `DfCommWait` will reside in `dialogs/` directory not in the unit directory.
 * you will not use hardcoded full URL in the request
 
-
+## What's next?
 Next tutorial is [Creating side effect resident component](Creating-side-effect-resident-component)
