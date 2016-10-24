@@ -205,7 +205,7 @@ We will initialize our view the usual way:
 
 * (1) We initiate the button using `ViewUtils` which provides convenience methods for initializing view. You can achieve the same with `findViewById` + `setOnClickListener`. We are using `DebouncedOnClickListener` which prevents unintentional double clicks
 * (2) When clicked we first show CommWait indeterminate progress dialog
-* (3) and then tell the resident to retrieve the data
+* (3) and then tell the resident to retrieve the data. `getRes()` is shorthand alias of `getResident()`
 
 We will need to define 2 additional methods that will be used by the resident to notify the activity for the result of the operation.
 First the "success" method which will be called if everything is OK:
