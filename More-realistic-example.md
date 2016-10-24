@@ -316,6 +316,7 @@ Although called 'More realistic' please note that some of the approaches in this
 * you will not store reference to the whole Activity directly but to an interface that the Activity implements.
 * you will use "standard" `AbstractOperationResidentComponent`, `AbstractMultiOperationResidentComponent` and `SideEffectOperationResidentComponent` classes that provide ready-to-use functionality for single operation, multiple operations or operations with side effects. For example our `ResRealisticImpl` will be better implemented using `AbstractOperationResidentComponent` because it provides simplified and standard way for doing the work.
 * the global and common dialogs like `DfCommProblem` and `DfCommWait` will reside in `dialogs/` directory not in the unit directory.
+* you will not use hardcoded full URL in the request
 
 
 Next tutorial is [Creating side effect resident component](Creating-side-effect-resident-component)
