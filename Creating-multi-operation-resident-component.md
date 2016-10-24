@@ -1,0 +1,1 @@
+# Creating multi operation resident component
