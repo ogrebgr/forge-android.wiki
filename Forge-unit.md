@@ -2,13 +2,17 @@
 
 The main building block of a regular Android application is the 'Activity'. The main building block of a Forge application is the *Forge unit* or just *unit* for short. You can have plain Activities in your Forge application but in order to use the forge goodies you will have to create an *unit*.
 
-*Forge unit* provides two main features:
-* separation between business logic and presentation
-* convenient handling of rotation (and other configuration changes)
 
 A unit is consisted of two components:
 * Activity component - that is an Activity that implements 'UnitActivity'. It will be responsible for the presentation
 * Resident component - class that implements 'ResidentComponent'. Forge-android framework ensures that a resident component is created by it's activity, it is **paired to it** and **stays resident** even during configuration changes like rotation and it is **re-paired** to the recreated activity. Resident components contain the business logic. 
+
+
+*Forge unit* provides several features/benefits:
+* separation between business logic and presentation
+* convenient handling of rotation (and other configuration changes)
+* you no longer need to use `AsyncTask` because you can execute background tasks in the resident component via Java's standard `Executors`
+* you no longer need to use `onSaveInstanceState()` and restore the state in `onCreate()` because the resident component stays alive all the time and you can use it to store state in it directly, i.e. without using `Bundle` but just simple POJO.
 
 For a tutorial about how to create a unit please visit [Creating your first unit](Creating-your-first-unit).
 
