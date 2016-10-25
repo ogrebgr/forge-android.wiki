@@ -241,18 +241,19 @@ Then we need to override `handleState()`:
         switch (getRes().getOpState()) { // (1)
             case IDLE:
                 MyDialogs.hideCommWaitDialog(getFragmentManager()); // (2)
+                showData(); // (3)
                 break;
             case BUSY:
-                MyDialogs.showCommWaitDialog(getFragmentManager()); // (3)
+                MyDialogs.showCommWaitDialog(getFragmentManager()); // (4)
                 break;
             case ENDED:
-                MyDialogs.hideCommWaitDialog(getFragmentManager()); // (4)
-                if (getRes().isEndedSuccessfully()) { // (5)
-                    onExampleData(); // (6) 
+                MyDialogs.hideCommWaitDialog(getFragmentManager()); // (5)
+                if (getRes().isEndedSuccessfully()) { // (6)
+                    onExampleData(); // (7) 
                 } else {
-                    onError(); // (7)
+                    onError(); // (8)
                 }
-                getRes().endedStateAcknowledged(); // (8)
+                getRes().endedStateAcknowledged(); // (9)
                 break;
         }
     }
@@ -260,15 +261,27 @@ Then we need to override `handleState()`:
 
 * (1) we switch on the resident's state
 * (2) on IDLE we generally need to put the activity in "neutral" state, usually that means to be like it is just started. Here we just hide the DfCommWait dialog if it is shown 
-* (3) on BUSY we just show the DfCommWait dialog (showCommWaitDialog() takes care to avoid double showing if already shown)
-* (4) on ENDED we hide the DfCommWait
-* (5) we check the operation success flag
-* (6) if operation is successful we call `onExampleData()` (see bellow)
-* (7) if operation is unsuccessful we call `onError()` (see bellow)
-* (8) call `getRes().endedStateAcknowledged()` in order to notify the resident that you have observed the ENDED state and switch to IDLE. Btw, there is shorter alias of `endedStateAcknowledged()` - `ack()`
+* (3) show the data if available. This is mostly to update the screen after activity is recreated after rotation
+* (4) on BUSY we just show the DfCommWait dialog (showCommWaitDialog() takes care to avoid double showing if already shown)
+* (5) on ENDED we hide the DfCommWait
+* (6) we check the operation success flag
+* (7) if operation is successful we call `showData()` (see bellow)
+* (8) if operation is unsuccessful we call `onError()` (see bellow)
+* (9) call `getRes().endedStateAcknowledged()` in order to notify the resident that you have observed the ENDED state and switch to IDLE. Btw, there is shorter alias of `endedStateAcknowledged()` - `ack()`
 
 :exclamantion: Please note that the method is `synchronized` in order to avoid race condition when both `onResume()` and the `onResidentOperationStateChanged()` call `handleState()` in the same time.
 
+```Java
+    private void showData() {
+        ExampleData data = getRes().getLastResult();
+        if (data != null) { // (1)
+            mTvInt.setText(getString(R.string.act__realistic__tv_int, data.getExampleInt()));
+            mTvString.setText(getString(R.string.act__realistic__tv_string, data.getExampleString()));
+        }
+    }
+```
+
+(1) Check if data is available.
 :exclamantion: Remaining methods are almost identical to these in the previous tutorial so they are omited here.
 
 ## How does it work
