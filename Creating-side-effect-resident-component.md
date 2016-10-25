@@ -269,6 +269,8 @@ Then we need to override `handleState()`:
 
 :exclamantion: Please note that the method is `synchronized` in order to avoid race condition when both `onResume()` and the `onResidentOperationStateChanged()` call `handleState()` in the same time.
 
+:exclamantion: Remaining methods are almost identical to these in the previous tutorial so they are omited here.
+
 ## How does it work
 
 The forge unit in this tutorial supports handling of rotation (and other configurations changes). Also it uses very straightforward approach in dealing with activity's livecycle events.
