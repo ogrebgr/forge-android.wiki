@@ -7,7 +7,7 @@ We will create a unit called `simple`. First we have to create a directory for i
 
 
 
-## Creating the resident component
+# Creating the resident component
 
 When starting with a new unit next thing is to create your resident component. Following the [Forge code conventions](https://github.com/ogrebgr/forge-android/wiki/Code-conventions) we will prefix the name of the component with `Res` to `ResSimple`. When you intent to use unit tests it is recommended to name `ResSimple` the interface that defines the resident's interface, and name `ResSimpleImpl` the actual implementation. For the sake of simplicity we will just create the implementation. We can do it like this:
 
@@ -24,7 +24,7 @@ class ResSimple extends ResidentComponentAdapter {
 
 Please note that the access level is default/package.
 
-## Creating the unit activity
+# Creating the unit activity
 
 In the skeleton project there is a class `UnitBaseActivity` which we will use as a base for our unit activity. `UnitBaseActivity` provides implementation of the `UnitActivity` interface.
 
@@ -48,7 +48,7 @@ public class ActSimple extends UnitBaseActivity<ResSimple> {
 }
 ```
 
-## Running your new unit
+# Running your new unit
 
 Now you have to add a button to `ActMain` which starts your new unit by starting it's activity (the usual way):
 
@@ -59,5 +59,5 @@ startActivity(intent);
 
 Congratulations, you have just created your first forge unit! :tada::tada::tada:
 
-## What's next?
+# What's next?
 Next tutorial is [More realistic example](More-realistic-example)
