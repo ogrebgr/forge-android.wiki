@@ -160,34 +160,37 @@ public class ResSideEffectImpl extends AbstractSideEffectOperationResidentCompon
 
     @Override
     public void retrieveExampleData() {
-        switchToBusyState(); // (2)
-        Thread t = new Thread(new Runnable() {
-            @Override
-            public void run() {
-                Request request = new Request.Builder()
-                        .url("http://forge-samples.bolyartech.com/realistic.html")
-                        .build();
+        if (getOpState() == OperationResidentComponent.OpState.IDLE) { (2)
+            switchToBusyState(); // (3)
+            Thread t = new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    Request request = new Request.Builder()
+                            .url("http://forge-samples.bolyartech.com/realistic.html")
+                            .build();
 
 
-                try {
-                    Response response = mOkHttpClient.newCall(request).execute();
-                    JSONObject json = new JSONObject(response.body().string());
-                    ExampleData data = ExampleData.fromJson(json);
-                    switchToEndedStateSuccess(data); // (3)
-                } catch (JSONException | IOException e) {
-                    switchToEndedStateFail(null); // (4)
+                    try {
+                        Response response = mOkHttpClient.newCall(request).execute();
+                        JSONObject json = new JSONObject(response.body().string());
+                        ExampleData data = ExampleData.fromJson(json);
+                        switchToEndedStateSuccess(data); // (4)
+                    } catch (JSONException | IOException e) {
+                        switchToEndedStateFail(null); // (5)
+                    }
                 }
-            }
-        });
-        t.start();
+            });
+            t.start();
+        }
     }
 }
 ```
 
 * (1) our resident component extends `AbstractSideEffectOperationResidentComponent` and uses `ExampleData` as `RESULT` type parameter
-* (2) first thing we do is to switch the state to BUSY
-* (3) when we get the response and transform it successfully to `ExampleData` object we switch to ENDED state with success flag on.
-* (4) if there was an error - we switch to ENDED state with success flag off.
+* (2) we check to insure that the state is IDLE
+* (3) first thing we do is to switch the state to BUSY
+* (4) when we get the response and transform it successfully to `ExampleData` object we switch to ENDED state with success flag on.
+* (5) if there was an error - we switch to ENDED state with success flag off.
 
 
 Every time the state is switched with some of the methods `switchTo*` our activity is notified via the `onResidentOperationStateChanged()` listener method.
