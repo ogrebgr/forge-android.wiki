@@ -282,6 +282,7 @@ Then we need to override `handleState()`:
 ```
 
 (1) Check if data is available.
+
 :exclamation: Remaining methods are almost identical to these in the previous tutorial so they are omited here.
 
 ## How does it work
