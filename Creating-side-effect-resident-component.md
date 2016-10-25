@@ -283,7 +283,9 @@ Then we need to override `handleState()`:
 
 (1) Check if data is available.
 
-:exclamation: Remaining methods are almost identical to these in the previous tutorial so they are omited here.
+:exclamation: Remaining methods are almost identical to these in the previous tutorial so they are omitted here.
+
+:exclamation: Don't forget to set `ActSideEfect` in your `AndroidManifest.xml` as launcher activity.
 
 ## How does it work
 
