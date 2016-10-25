@@ -22,7 +22,7 @@ You can use directly [`OperationResidentComponentImpl`] but it is not meant for 
 
 
 
-## Prerequisites
+# Prerequisites
 
 For base project we will use Simplest forge app branch `more_realistic` and we will build upon it.
 
@@ -45,11 +45,11 @@ git checkout side_effect
 
 
 
-## Preparations
+# Preparations
 
 Let's first start with some tidying up that will make our app look more professional.
 
-### Move dialogs in separate dir
+## Move dialogs in separate dir
 
 According to [Forge code conventions](Code-conventions) all global dialogs (i.e. used in more than one unit) must be placed in the directory `dialogs/`. Create the directory and move the `DfCommProblem` and `DfCommWait` from `units/realistic` to `dialogs`.
 
@@ -80,12 +80,12 @@ public final class MyDialogs { // (1)
 For simple app like ours we will have just 3 methods in it but in real applications it may grow easily to 30-40 methods.
 
 
-### Move `ExampleData` in separate directory
+## Move `ExampleData` in separate directory
 
 According to [Forge code conventions](Code-conventions) all global data classes should be located in the directory `data/`. Create the directory and move [`ExampleData`](https://github.com/ogrebgr/forge-android-examples-basic/blob/side_effect/app/src/main/java/com/bolyartech/forgeexamples/basic/data/ExampleData.java) to it. Change the access levels to be `public` because otherwise we will not be able to use it.
 
 
-### Create base activity
+## Create base activity
 
 Activities that use operation residents are called Operation activities. In order to avoid code repeating in each such activity we will use a base class [`OpActivity`](https://github.com/ogrebgr/forge-android-examples-basic/blob/side_effect/app/src/main/java/com/bolyartech/forgeexamples/basic/OpActivity.java):
 
@@ -116,15 +116,15 @@ abstract public class OpActivity<T extends ResidentComponent> extends UnitBaseAc
 * (4) & (5) handleState() will be called on the UI thread because it will have to deal with views which can be touched only on the UI thread.
 
 
-## Creating the unit
+# Creating the unit
 
 Our unit will reside in `units/side_effect`. Create the directory.
 
 
-### Creating the resident
+## Creating the resident
 
 
-#### Creating the resident interface
+## Creating the resident interface
 
 Interface will be simpler than the one used in 'more_realistic' because `AbstractSideEffectOperationResidentComponent` provides `getLastResult()` method that we will use instead of `ExampleData getExampleData()`;
 
@@ -145,7 +145,7 @@ public interface SideEffectOperationResidentComponent<RESULT, ERROR> extends Res
 In this tutorial we will use just the `RESULT` in the form of `ExampleData`. The `ERROR` will not be used so we pass `Void`.
 
 
-#### Creating the resident implementation
+## Creating the resident implementation
 
 [ResSideEffectImpl's full source](https://github.com/ogrebgr/forge-android-examples-basic/blob/side_effect/app/src/main/java/com/bolyartech/forgeexamples/basic/units/side_effect/ResSideEffectImpl.java)
 
@@ -196,7 +196,7 @@ public class ResSideEffectImpl extends AbstractSideEffectOperationResidentCompon
 Every time the state is switched with some of the methods `switchTo*` our activity is notified via the `onResidentOperationStateChanged()` listener method.
 
 
-### Creating the activity
+## Creating the activity
 
 
 Our activity will inherit the prevoiusly created `OpActivity`. 
@@ -287,7 +287,7 @@ Then we need to override `handleState()`:
 
 :exclamation: Don't forget to set `ActSideEfect` in your `AndroidManifest.xml` as launcher activity.
 
-## How does it work
+# How does it work
 
 The forge unit in this tutorial supports handling of rotation (and other configurations changes). Also it uses very straightforward approach in dealing with activity's livecycle events.
 
@@ -302,7 +302,7 @@ Forge framework follows few simple rules to make everything more manageable:
 * `handleState()` is called just in two cases: first is in `onResume()` and the second is when resident's state is changed. That way activities become more passive and reactive which helps to avoid the usual spaghetti mess.
 
 
-## Test it
+# Test it
 
 Run the app and test it. Switch the orientation during the request execution and see how the state is preserved.
 
@@ -343,6 +343,6 @@ Run the app and test it. Switch the orientation during the request execution and
 (1) Sleeping for 2 seconds in order to have time for orientation change
 
 
-## What's next?
+# What's next?
 
 Next tutorial is [Creating multi operation resident component](Creating-multi-operation-resident-component)
