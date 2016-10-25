@@ -269,7 +269,7 @@ Then we need to override `handleState()`:
 * (8) if operation is unsuccessful we call `onError()` (see bellow)
 * (9) call `getRes().endedStateAcknowledged()` in order to notify the resident that you have observed the ENDED state and switch to IDLE. Btw, there is shorter alias of `endedStateAcknowledged()` - `ack()`
 
-:exclamantion: Please note that the method is `synchronized` in order to avoid race condition when both `onResume()` and the `onResidentOperationStateChanged()` call `handleState()` in the same time.
+:exclamation: Please note that the method is `synchronized` in order to avoid race condition when both `onResume()` and the `onResidentOperationStateChanged()` call `handleState()` in the same time.
 
 ```Java
     private void showData() {
@@ -282,7 +282,7 @@ Then we need to override `handleState()`:
 ```
 
 (1) Check if data is available.
-:exclamantion: Remaining methods are almost identical to these in the previous tutorial so they are omited here.
+:exclamation: Remaining methods are almost identical to these in the previous tutorial so they are omited here.
 
 ## How does it work
 
