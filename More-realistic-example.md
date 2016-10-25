@@ -1,5 +1,3 @@
-# More realistic example
-
 In this example we will create an unit that executes HTTP request against a server, processes the result and present it to the user.
 
 The URL of the server endpoint will be http://forge-samples.bolyartech.com/realistic.html. It is just plain text file that contains JSON encoded simple object with two fields `example_int` and `example_string`.
@@ -8,7 +6,7 @@ We will have a button 'Retrieve data' that will initiate the transfer, while the
 
 :exclamation: In this example for the sake of simplicity we will not support rotation or other configuration changes.
 
-## Prerequisites
+# Prerequisites
 
 For base project we will use [Simplest forge app](https://github.com/ogrebgr/forge-android-examples-basic) and we will build upon it.
 
@@ -26,7 +24,7 @@ If you don't want to type the code go to the project dir and you can obtain the 
 git checkout more_realistic
 ```
 
-## Creating the data class
+# Creating the data class
 
 The server endpoint http://forge-samples.bolyartech.com/realistic.html is returning 
 `{"example_int":1440,"example_string":"Hello world"}` which is JSON encoded object. We will need a java class in order to transform and hold that information:
@@ -61,17 +59,17 @@ class ExampleData {
 It is a plain java class, the only thing that is more interesting is the static factory method `fromJson` which takes JSONObject as a parameter and returns new instance of `ExampleData`. 
 
 
-## Creating the forge unit
+# Creating the forge unit
 
 Our unit will reside in `units/realistic`. Create the dir.
 
 
-### Creating the resident
+## Creating the resident
 
 We will have an activity with a button 'Retrieve data' which when clicked will tell the resident component to start a HTTP exchange so we will need a method called `retrieveExampleData()`. Also we will need a method to get the example data when it is available so we will also have a method `getExampleData()`.
 
 
-#### Creating the interface
+## Creating the interface
 
 As we mentioned earlier it is good practice to define the contract of the resident in a separate interface like this.
 
@@ -84,7 +82,7 @@ interface ResRealistic extends ResidentComponent {
 
 Having separate interface makes unit testing easier because it is easier to create mocks/fakes.
 
-#### Creating the resident component implementation
+## Creating the resident component implementation
 Full source is [here](https://github.com/ogrebgr/forge-android-examples-basic/blob/more_realistic/app/src/main/java/com/bolyartech/forgeexamples/basic/units/realistic/ResRealisticImpl.java).
 First we need to implement the interface:
 
@@ -169,7 +167,7 @@ We have to implement also `getExampleData()`:
 ```
 
 
-### Creating the activity
+## Creating the activity
 
 Activity's full source is [here](https://github.com/ogrebgr/forge-android-examples-basic/blob/more_realistic/app/src/main/java/com/bolyartech/forgeexamples/basic/units/realistic/ActRealistic.java). Layout XML is [here](https://github.com/ogrebgr/forge-android-examples-basic/blob/more_realistic/app/src/main/res/layout/act_realistic.xml)
 
@@ -250,7 +248,7 @@ The "error" method which will be called in case of some error:
 * (3) Showing dialog with error message
 
 
-### Wiring resident to the activity
+## Wiring resident to the activity
 
 So far we have the resident and the activity but how we will notify the activity when the operation is complete?
 
@@ -297,7 +295,7 @@ Having the reference to the activity we may modify our `onError()` and `onData()
 
 Please note the `synchronized` keyword used in the above 4 methods. It is needed because we are accessing `mActivity` from different threads and we need it in order to have atomicity and visibility.
 
-## What is left?
+# What is left?
 
 There are two pieces missing - dialog fragment classes.
 You can find them here: [DfCommProblem](https://github.com/ogrebgr/forge-android-examples-basic/blob/more_realistic/app/src/main/java/com/bolyartech/forgeexamples/basic/units/realistic/DfCommProblem.java), [DfCommWait](https://github.com/ogrebgr/forge-android-examples-basic/blob/more_realistic/app/src/main/java/com/bolyartech/forgeexamples/basic/units/realistic/DfCommWait.java)
@@ -307,7 +305,7 @@ You will have to edit the `AndroidManifest.xml` and set `ActRealistic` to be the
 For the full source of the project please go to [Prerequisites](#prerequisites)
 
 
-## Conclusion
+# Conclusion
 
 Although called 'More realistic' please note that some of the approaches in this tutorial are not meant to be used in "real" applications. In real Forge applications:
 
@@ -318,5 +316,5 @@ Although called 'More realistic' please note that some of the approaches in this
 * the global and common dialogs like `DfCommProblem` and `DfCommWait` will reside in `dialogs/` directory not in the unit directory.
 * you will not use hardcoded full URL in the request
 
-## What's next?
+# What's next?
 Next tutorial is [Creating side effect resident component](Creating-side-effect-resident-component)
