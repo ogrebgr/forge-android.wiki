@@ -1,5 +1,3 @@
-# Forge unit
-
 The main building block of a regular Android application is the 'Activity'. The main building block of a Forge application is the *Forge unit* or just *unit* for short. You can have plain Activities in your Forge application but in order to use the forge goodies you will have to create an *unit*.
 
 
