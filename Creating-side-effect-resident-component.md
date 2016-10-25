@@ -2,7 +2,7 @@
 
 In this tutorial we will create a unit with side effect operation resident component. It will have the same functionality as ['More realistic example'](More-realistic-example) but will use `AbstractSideEffectOperationResidentComponent` as a base in order to illustrate its benefits.
 
-'Side effect operation resident component' sounds heavy but in reality is just a resident component that executes an operation and produces some result (or error). Whenever you have HTTP request that returns a JSON object and you want that object passed to the activity - Side effect resident component will fit nicely and do the job.
+'Side effect operation resident component' sounds heavy but in reality is just a resident component that executes an operation and produces some result (or error) in the form of Java object. Whenever you have HTTP request that returns a JSON object and you want that object passed to the activity - Side effect resident component will fit nicely and do the job.
 
 `AbstractSideEffectOperationResidentComponent` builds upon [`OperationResidentComponentImpl`](https://github.com/ogrebgr/forge-android/blob/master/forge-android/src/main/java/com/bolyartech/forge/android/app_unit/OperationResidentComponentImpl.java) which implements [`OperationResidentComponent`](https://github.com/ogrebgr/forge-android/blob/master/forge-android/src/main/java/com/bolyartech/forge/android/app_unit/OperationResidentComponent.java).
 
