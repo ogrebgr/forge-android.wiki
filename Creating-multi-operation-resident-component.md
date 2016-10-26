@@ -261,8 +261,4 @@ We also need to call `handleState()` in `onResume()` in order to update the inte
 Run the app and test it. Switch the orientation and see how the state is preserved.
 
 
-# What's next
-
-Next tutorial is [Aborting operation](Aborting-operation).
-
 
