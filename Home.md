@@ -18,6 +18,9 @@ Forge-android is a framework for creating Android applications and it is part of
 Getting started tutorials:
 * [Simplest forge app](https://github.com/ogrebgr/forge-android-examples-basic)
 * [Creating your first unit](Creating-your-first-unit)
+* [More realistic example](More-realistic-example)
+* [Creating side effect resident component](Creating-side-effect-resident-component)
+* [Creating multi operation resident component](Creating-multi-operation-resident-component)
 
 For tutorial how to create an app using `forge-android` please go to [forge-android-skeleton-basic](https://github.com/ogrebgr/forge-android-skeleton-basic).
 
