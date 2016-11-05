@@ -21,11 +21,6 @@ Getting started tutorials:
 
 For tutorial how to create an app using `forge-android` please go to [forge-android-skeleton-basic](https://github.com/ogrebgr/forge-android-skeleton-basic).
 
-## API
-TODO
-
-## Skeleton apps
-TODO
 
 ## The idea
 
